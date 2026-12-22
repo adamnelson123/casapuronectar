@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Puro Néctar</title>
+<meta name="claude:search" content="Opening hero section for Casa Puro Néctar, a yoga and Pilates studio. A full-width strip of four square photographs flanks an illustrated meditating figure, drifting slowly behind an illustrated meditating figure, with an edge-to-edge oversized off-white serif title and three light oval booking buttons in golden yellow and off-white on a textured orange ground. As you scroll, the photos glide off the sides, the orange hero scrolls away and the figure, title and an Agendar button settle into a fixed navigation bar above a studio introduction with the storefront photo, address and mission. A landing page header prototype with a scroll-linked sticky nav.">
+<link rel="icon" href="img/figura.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Questrial&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --off:#F8F4EE; --gold:#F7B900; --orange:#F47735; --peach:#F6A17D; --cream:#FFF0D1;
+  --sage:#E8E6C8; --brown:#493326; --char:#292522; --white:#fff;
+  /* site-wide type rule: body text in Century Gothic (Questrial where it isn't installed),
+     titles and subtitles in the Casa Puro Néctar serif */
+  --font:"Century Gothic",CenturyGothic,"Questrial",AppleGothic,sans-serif;
+  --serif:"Cormorant Garamond",Garamond,Georgia,serif;
+  --navH:84px; --pad:32px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--off);color:var(--char);font:17px/1.55 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--char);outline-offset:4px}
+h1,h2,h3,h4,h5,h6{font-family:var(--serif)}
+
+/* ---------- fixed bar background ---------- */
+.bar{position:fixed;inset:0 0 auto;height:var(--navH);z-index:10;pointer-events:none;
+  background:rgb(248 244 238 / var(--a,0));
+  box-shadow:0 1px 0 rgb(73 51 38 / calc(var(--a,0) * .14)), 0 10px 30px -18px rgb(73 51 38 / calc(var(--a,0) * .35))}
+
+/* ---------- stage: the hero composition, fixed over the page ---------- */
+.stage{position:fixed;inset:0;z-index:20;overflow:hidden;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  gap:clamp(14px,2.6vh,32px);padding:0 20px clamp(20px,4vh,48px);transition:opacity .28s ease}
+.stage.fading{opacity:0}
+.stage::before{content:"";position:absolute;inset:0;z-index:-1;transform:translate3d(0,var(--oy,0px),0);clip-path:inset(var(--ot,0px) 0 0 0);will-change:transform;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .14 0 0 0 0 .06 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000' preserveAspectRatio='none'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .93 0 0 0 0 .8 .42 0 0 0 -.16'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .18' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .2 0 0 0 0 .08 0 0 -.9 0 .3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),radial-gradient(120% 90% at 18% 12%,rgb(255 178 120 / .38),rgb(255 178 120 / 0) 60%),radial-gradient(110% 90% at 88% 96%,rgb(176 64 20 / .3),rgb(176 64 20 / 0) 62%),var(--orange);
+  background-size:260px 260px,100% 100%,500px 500px,auto,auto;background-repeat:repeat,no-repeat,repeat,no-repeat,no-repeat}
+
+.row{--H:min(32vw,52vh);--d:calc(var(--H) * .6);--cy:calc(var(--H) * .64);position:relative;flex:none;align-self:stretch;margin:0 -20px;
+  container-type:inline-size;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.half{overflow:hidden;display:flex;flex-direction:column;will-change:transform,clip-path,opacity}
+.track{display:flex;width:max-content;--u:25cqw;--P:100cqw;animation:drift 80s linear infinite}
+.track img{flex:none;width:var(--u);height:var(--H);object-fit:cover;max-width:none}
+.half.r .track{margin-left:-50cqw}
+.m1,.m2{display:none}
+.stage.still .track{animation-play-state:paused}
+@keyframes drift{from{transform:translateX(calc(var(--P) * -1))}to{transform:translateX(0)}}
+.badge{position:absolute;inset:0;display:grid;place-items:center;
+  transition:scale .7s cubic-bezier(.22,.8,.3,1)}
+.badge img{width:auto;height:calc(var(--d) * .96);max-width:none;filter:drop-shadow(0 10px 12px rgb(73 30 10 / .32)) drop-shadow(0 2px 3px rgb(73 30 10 / .22))}
+.fig:hover .badge,.fig:focus-visible .badge{scale:1.06}
+.fig:focus-visible{outline-offset:6px}
+.fig{position:absolute;z-index:2;left:calc(50% - var(--d) / 2);top:calc(var(--cy) - var(--d) / 2);width:var(--d);height:var(--d);border-radius:50%;
+  display:grid;place-items:center;pointer-events:auto;will-change:transform}
+
+
+.title{margin:0;font-family:var(--serif);font-weight:600;font-size:96px;line-height:.92;letter-spacing:.035em;text-transform:uppercase;
+  color:var(--tc,var(--off));text-align:center;white-space:nowrap;padding-left:.035em}
+.cta{margin:clamp(14px,2.6vh,30px) 0 auto}
+.title>span{display:inline-block;transform-origin:0 0;will-change:transform;white-space:nowrap}
+.w{display:inline-block}
+
+.cta{display:flex;flex-direction:column;align-items:center;gap:clamp(16px,2.6vh,26px)}
+.pair{display:flex;justify-content:center;gap:clamp(12px,1.4vw,18px)}
+.btn{--h:clamp(52px,6.4vh,60px);position:relative;display:inline-flex;height:var(--h);text-decoration:none;border-radius:999px;
+  pointer-events:auto;transform-origin:0 0;will-change:transform;font:500 16px/1.2 var(--font);letter-spacing:.01em}
+.pill{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 28px;
+  border:1px solid var(--white);border-radius:999px;background:transparent;color:var(--white);overflow:hidden;isolation:isolate}
+/* hover: a warm cream fill sweeps in from the left, like the title's entrance; the label turns dark as it passes */
+.pill::before{content:"";position:absolute;z-index:-1;top:-1px;bottom:-1px;left:-1px;width:calc(100% + 40px);border-radius:999px;
+  background:var(--cream);transform:translateX(-102%);transition:transform .7s cubic-bezier(.65,0,.25,1)}
+.lbl{transition:color .45s ease .15s}
+.btn:hover .pill::before,.btn:focus-visible .pill::before{transform:translateX(0)}
+.btn:hover .lbl,.btn:focus-visible .lbl{color:var(--char)}
+.btn:focus-visible{outline:2px solid var(--white);outline-offset:5px}
+.btn:focus-visible .pill{box-shadow:inset 0 0 0 1px var(--white)}
+.b1,.b2{width:11.5em;white-space:nowrap}
+/* training course: a white text link with a fine underline that extends on hover and focus */
+.course{display:inline-block;padding:10px 6px;margin-top:4px;pointer-events:auto;transform-origin:0 0;will-change:transform;text-align:center;text-wrap:balance;
+  font:500 16px/1.45 var(--font);letter-spacing:.01em;color:var(--white);text-decoration:none;border-radius:6px}
+.course .t{background:linear-gradient(currentColor,currentColor) 0 100% / 0% 1px no-repeat,linear-gradient(rgb(255 255 255 / .5),rgb(255 255 255 / .5)) 0 100% / 100% 1px no-repeat;padding-bottom:3px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .6s cubic-bezier(.65,0,.25,1)}
+.course:hover .t,.course:focus-visible .t{background-size:100% 1px,100% 1px}
+.course:focus-visible{outline:2px solid var(--white);outline-offset:4px}
+@media (min-width:700px){[data-v=a] .row{--H:min(28vw,46vh)}}
+
+/* version B: no photos; the badge, title and buttons sit as one centred group */
+[data-v=b] .half{display:none}
+[data-v=b] .row{--H:min(28vw,38vh);--d:calc(var(--H) * .75);--cy:calc(var(--d) / 2);height:var(--d);margin:auto 0 clamp(6px,1.4vh,16px)}
+[data-v=b] .title{margin-top:0}
+
+/* opening animation */
+@keyframes drop{from{translate:0 -75vh;opacity:0}12%{opacity:1}to{translate:0 0;opacity:1}}
+@keyframes curtain{from{clip-path:inset(-35% 100% -35% -12%)}to{clip-path:inset(-35% -2% -35% -12%)}}
+@keyframes glide{from{translate:-6vw 0}to{translate:0 0}}
+@keyframes rise{from{translate:0 18px;opacity:0}to{translate:0 0;opacity:1}}
+.intro .badge{animation:drop 2s cubic-bezier(.16,1,.3,1) both}
+.intro .title{animation:curtain 1.4s cubic-bezier(.33,0,.15,1) .35s both}
+.intro .w{animation:glide 1.9s cubic-bezier(.3,.7,.25,1) .35s both}
+@media (max-width:699px){
+  .intro .title{animation:none}
+  .intro .w{animation:curtain .75s cubic-bezier(.33,0,.15,1) .35s both,glide 1.9s cubic-bezier(.3,.7,.25,1) .35s both}
+  .intro .title>span+span .w{animation-delay:1s,.35s}
+}
+.intro .cta{animation:rise .9s cubic-bezier(.22,.8,.3,1) 1.3s both}
+.rm .half{transition:opacity .45s ease}
+.pv .rp{border-style:dashed}
+
+/* preview switcher for comparing options */
+.pv{position:fixed;z-index:40;left:12px;bottom:12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:calc(100vw - 24px);padding:6px 8px;
+  background:rgb(41 37 34 / .82);color:var(--off);border-radius:14px;font:500 12px/1 var(--font);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pv span{opacity:.7;padding:0 4px 0 6px}
+.pv button{font:inherit;color:inherit;background:transparent;border:1px solid rgb(248 244 238 / .35);border-radius:999px;padding:8px 11px;cursor:pointer;min-height:32px}
+.pv button[aria-pressed=true]{background:var(--gold);color:var(--char);border-color:var(--gold)}
+.pv button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pv{transition:opacity .3s,visibility .3s}.pv.away{opacity:0;visibility:hidden}
+@media (max-width:699px){.pv{top:auto;bottom:10px;left:50%;translate:-50% 0;font-size:11px;padding:4px 6px;gap:4px;max-width:none;flex-wrap:nowrap;white-space:nowrap}.pv span{display:none}.pv button{padding:6px 10px;min-height:32px}}
+
+/* compact menu (used when the nav can't hold three buttons) */
+.menu-btn{position:fixed;z-index:30;top:calc((var(--navH) - 46px) / 2);right:var(--pad);height:46px;min-width:46px;padding:0 16px 0 20px;
+  display:flex;align-items:center;gap:10px;border:1px solid var(--char);border-radius:999px;background:var(--gold);color:var(--char);
+  font:500 15px/1 var(--font);cursor:pointer;opacity:var(--mo,0);visibility:hidden;overflow:hidden;isolation:isolate}
+.menu-btn::before{content:"";position:absolute;z-index:-1;inset:-1px auto -1px -1px;width:calc(100% + 30px);border-radius:999px;background:var(--cream);
+  transform:translateX(-102%);transition:transform .6s cubic-bezier(.65,0,.25,1)}
+.menu-btn:hover::before,.menu-btn:focus-visible::before,.menu-btn[aria-expanded=true]::before{transform:translateX(0)}
+.menu-btn.on{visibility:visible}
+.menu-btn svg{width:18px;height:18px}
+/* "Agendar" strip: full width, revealed downward from the bottom edge of the bar */
+.menu-btn .mi-x{display:none}
+.menu-btn[aria-expanded=true] .mi-bars{display:none}.menu-btn[aria-expanded=true] .mi-x{display:block}
+.menu{position:fixed;z-index:29;top:var(--navH);left:0;right:0;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr 1.55fr;
+  background:var(--off);border-top:1px solid var(--char);border-bottom:1px solid var(--char);box-shadow:0 22px 40px -28px rgb(41 37 34 / .45);
+  clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .42s cubic-bezier(.22,1,.36,1),visibility 0s .42s}
+.menu.open{clip-path:inset(0 0 -60px 0);visibility:visible;transition:clip-path .42s cubic-bezier(.22,1,.36,1),visibility 0s}
+.menu li+li{border-left:1px solid var(--char)}
+.menu a{display:flex;align-items:center;justify-content:space-between;gap:18px;height:100%;min-height:92px;padding:22px clamp(20px,2.6vw,40px);
+  text-decoration:none;color:var(--char);font:400 clamp(17px,1.35vw,21px)/1.3 var(--font);transition:background .3s}
+.menu a svg{flex:none;width:22px;height:22px;color:var(--orange);transition:translate .3s cubic-bezier(.22,1,.36,1)}
+.menu a:hover,.menu a:focus-visible{background:var(--cream)}
+.menu a:hover svg,.menu a:focus-visible svg{translate:5px 0}
+.menu a:focus-visible{outline:2px solid var(--char);outline-offset:-6px;border-radius:4px}
+@media (max-width:699px){
+  .menu{grid-template-columns:1fr}
+  .menu li+li{border-left:0;border-top:1px solid rgb(41 37 34 / .55)}
+  .menu a{min-height:64px;padding:16px 20px;font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){.menu,.menu.open,.menu a,.menu a svg{transition:none}}
+
+/* ---------- page below the hero ---------- */
+.spacer{height:calc(100vh + var(--R,0px));height:calc(100lvh + var(--R,0px))}
+/* studio section, "postcard": a tilted print with the name above and the address as its caption, mission beside it */
+.studio{background:var(--off);display:grid;grid-template-columns:auto minmax(0,31ch);justify-content:center;align-items:center;
+  gap:clamp(40px,6vw,110px);padding:clamp(28px,5vh,56px) clamp(24px,5vw,80px)}
+@media (min-width:700px){ .studio{height:calc(100vh - var(--navH));min-height:500px} }
+.postcard{rotate:-3deg;transform-origin:30% 60%;width:min(58vw,calc((100vh - var(--navH) - 250px) * 1.518 + 28px))}
+.studio h2{margin:0 0 12px;font:600 clamp(40px,4.4vw,68px)/1 var(--serif);color:var(--char);white-space:nowrap}
+.shop{margin:0;padding:14px 14px 0;background:#FFFDF9;border-radius:2px;
+  box-shadow:0 1px 0 rgb(73 51 38 / .06),0 22px 40px -22px rgb(73 51 38 / .45),0 6px 14px -8px rgb(73 51 38 / .2)}
+.shop img{width:100%;height:auto;aspect-ratio:1545/1018;object-fit:cover}
+.addr{margin:0;padding:14px 4px 18px;font:400 clamp(15px,1.3vw,19px)/1.35 var(--font);letter-spacing:.01em;color:var(--brown)}
+.mission-copy{margin:0;font:400 clamp(22px,2.15vw,32px)/1.55 var(--font);color:var(--char)}
+/* reveal: title, print and caption glide up together, then the mission appears */
+.studio .postcard{transition:opacity .9s ease,translate 1.2s cubic-bezier(.16,1,.3,1)}
+.studio.pre .postcard{opacity:0;translate:0 34px}
+/* the mission: each word sharpens out of a soft blur, a quick ripple from first word to last */
+.mission-copy .mw{display:inline-block;transition:opacity .6s ease,filter .7s ease,translate .8s cubic-bezier(.22,.8,.3,1);
+  transition-delay:calc(.45s + var(--i) * 45ms)}
+.studio.tpre .mission-copy .mw{opacity:0;filter:blur(8px);translate:0 .35em}
+
+/* ---------- offerings: Pilates and Yoga, alternating ---------- */
+.offers{position:relative;isolation:isolate;
+  background:var(--off)}
+.offers::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .2 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(40px,7vw,120px);
+  max-width:1320px;margin:0 auto;padding:clamp(72px,13vh,150px) clamp(24px,6vw,104px)}
+/* colour fields: Pilates on the brand orange, Yoga on the golden yellow, each running edge to edge */
+.offer{--field:var(--off);background:var(--field);box-shadow:0 0 0 100vmax var(--field);clip-path:inset(0 -100vmax)}
+#pilates{--field:var(--orange)}
+#yoga{--field:var(--gold)}
+#pilates .eyebrow,#yoga .eyebrow{color:var(--char)}
+#pilates .offer-text p.lead,#yoga .offer-text p.lead{color:var(--char)}
+#pilates .trial,#yoga .trial{color:var(--char)}
+#pilates .trial::before{background:var(--cream)}
+#yoga .trial::before{background:var(--char)}
+#pilates .arch::before{border-color:var(--cream)}
+#yoga .arch::before{border-color:var(--char)}
+#pilates .arch-frame,#yoga .arch-frame{box-shadow:0 40px 70px -40px rgb(41 37 34 / .6)}
+.offer-text{order:-1}
+.offer.rev .offer-text{order:0}
+/* arch-topped photographs, echoing the arched windows of the house */
+.arch{position:relative;margin:0;justify-self:center;width:min(100%,520px)}
+/* "echoed arch": a thin outline of the same arch, nudged up and outward so it peeks out along the curve and one side */
+.arch{--echo:12px}
+.arch::before{content:"";position:absolute;z-index:0;inset:0;border:1.5px solid var(--gold);border-radius:999px 999px 6px 6px;
+  translate:var(--echo) calc(var(--echo) * -1);pointer-events:none}
+.offer.rev .arch::before{border-color:var(--orange);translate:calc(var(--echo) * -1) calc(var(--echo) * -1)}
+.arch-frame{position:relative;z-index:1;overflow:hidden;aspect-ratio:4/5;border-radius:999px 999px 6px 6px;background:#e9dccb;
+  box-shadow:0 40px 70px -46px rgb(73 51 38 / .55)}
+.arch-frame img{width:100%;height:100%;object-fit:cover}
+.arch figcaption{position:absolute;z-index:2;left:-14px;bottom:28px;padding:9px 16px;border-radius:999px;background:var(--off);
+  font:400 13px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--brown);box-shadow:0 10px 24px -14px rgb(73 51 38 / .5)}
+.offer.rev .arch figcaption{left:auto;right:-14px}
+.eyebrow{display:flex;align-items:center;gap:14px;margin:0 0 18px;font:400 14px/1 var(--font);letter-spacing:.2em;text-transform:uppercase;color:#B9481A}
+.eyebrow::before{content:"";width:44px;height:1px;background:currentColor}
+.offer h2{margin:0 0 clamp(20px,3vh,32px);font:600 clamp(64px,9.2vw,148px)/.86 var(--serif);letter-spacing:.04em;text-transform:uppercase;color:var(--char);margin-left:-.04em}
+.offer-text p.lead{margin:0 0 clamp(18px,2.6vh,26px);max-width:34ch;font:400 clamp(18px,1.45vw,21px)/1.7 var(--font);color:var(--brown)}
+/* trial-class price, between the text and the button */
+.trial{display:flex;align-items:baseline;gap:12px;margin:0 0 clamp(24px,3.6vh,36px);font:400 clamp(16px,1.2vw,18px)/1.2 var(--font);
+  letter-spacing:.04em;color:var(--brown)}
+.trial strong{font:700 clamp(22px,1.8vw,27px)/1 var(--font);letter-spacing:.01em;color:var(--char)}
+.trial::before{content:"";align-self:center;width:28px;height:1.5px;background:var(--gold)}
+.offer.rev .trial::before{background:var(--orange)}
+/* CTA: formal oval, charcoal outline, cream sweep from the left on hover */
+.cta-oval{position:relative;display:inline-flex;align-items:center;gap:14px;height:60px;padding:0 34px 0 38px;border:1.5px solid var(--char);border-radius:999px;
+  background:var(--gold);color:var(--char);text-decoration:none;font:700 17px/1 var(--font);letter-spacing:.02em;overflow:hidden;isolation:isolate}
+.offer.rev .cta-oval{background:var(--orange)}
+.cta-oval::before{content:"";position:absolute;z-index:-1;inset:-2px auto -2px -2px;width:calc(100% + 50px);border-radius:999px;background:var(--cream);
+  transform:translateX(-102%);transition:transform .7s cubic-bezier(.65,0,.25,1)}
+.cta-oval span{transition:color .45s ease .12s}
+.cta-oval svg{width:18px;height:18px;transition:translate .5s cubic-bezier(.22,.8,.3,1)}
+.cta-oval:hover::before,.cta-oval:focus-visible::before{transform:translateX(0)}
+.cta-oval:hover,.cta-oval:focus-visible{color:var(--char)}
+.cta-oval:hover svg,.cta-oval:focus-visible svg{translate:4px 0}
+.cta-oval:focus-visible{outline:2px solid var(--char);outline-offset:5px}
+/* reveal on every visit: the arch rises open, then eyebrow, heading, text and button */
+.offer .arch-frame,.offer .arch::before{transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+.offer .arch-frame img{transition:scale 1.8s cubic-bezier(.16,1,.3,1)}
+.offer.pre .arch-frame{clip-path:inset(100% 0 0 0 round 999px 999px 6px 6px)}
+.offer.pre .arch-frame img{scale:1.15}
+#pilates.pre .arch::before,#yoga.pre .arch::before{clip-path:inset(100% 0 0 0)}
+.offer .rv2{transition:opacity .8s ease,translate .9s cubic-bezier(.22,.8,.3,1)}
+.offer.pre .rv2{opacity:0;translate:0 18px}
+.offer .rv2:nth-child(1){transition-delay:.25s}
+.offer .rv2:nth-child(2){transition-delay:.35s}
+.offer .rv2:nth-child(3){transition-delay:.5s}
+.offer .rv2:nth-child(4){transition-delay:.62s}
+.offer .rv2:nth-child(5){transition-delay:.74s}
+@media (max-width:699px){
+  .offer{grid-template-columns:1fr;gap:34px;padding:64px 22px 72px}
+  .offer-text,.offer.rev .offer-text{order:0}
+  .arch{width:min(calc(100% - 20px),420px);--echo:8px}
+  .arch figcaption{left:-6px}.offer.rev .arch figcaption{right:-6px}
+  .offer h2{font-size:clamp(58px,18vw,88px)}
+  .cta-oval{height:58px;width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .offer .arch-frame,.offer .arch-frame img,.offer .rv2,.arch::before,.cta-oval::before,.cta-oval svg{transition:none}
+  .offer.pre .arch-frame{clip-path:none}.offer.pre .arch-frame img{scale:none}.offer.pre .arch::before{clip-path:none}.offer.pre .rv2{opacity:1;translate:none}
+}
+.foot{background:var(--sage);padding:28px 24px;text-align:center;font-size:14px;color:var(--brown)}
+
+/* ---------- narrow screens ---------- */
+@media (max-width:699px){
+  :root{--navH:64px;--pad:16px}
+  .stage{gap:clamp(12px,2.2vh,22px);padding-top:0}
+  .row{--H:min(50vw,23vh);--d:calc(var(--H) * .8);--cy:calc(var(--H) * 1.08);margin-bottom:calc(var(--H) * .1)}
+  [data-v=b] .row{--H:min(58vw,30vh);--d:calc(var(--H) * .75);--cy:calc(var(--d) / 2);margin-bottom:0}
+  .d{display:none}.m1,.m2{display:flex;--u:50cqw;--P:200cqw;animation-duration:72s}
+  .title{white-space:normal}.title>span{display:block}
+  .cta{gap:10px;margin-top:clamp(14px,2.6vh,24px)}
+  .pair{flex-direction:column;gap:12px}
+  .course{max-width:82vw;padding:12px 8px;min-height:48px}
+  .btn{--h:52px;font-size:16px;width:min(300px,82vw)!important}
+  .studio{grid-template-columns:1fr;gap:34px;padding:36px 20px 64px}
+  .postcard{width:100%;rotate:-2deg}
+  .studio h2{font-size:clamp(30px,10vw,52px)}
+  .shop{padding:10px 10px 0}
+}
+@media (max-width:699px) and (max-height:620px){ .btn{--h:48px} .pair{gap:10px} }
+@media (prefers-reduced-motion:reduce){.studio .postcard,.mission-copy .mw{transition:none}.studio.pre .postcard,.studio.tpre .mission-copy .mw{opacity:1;translate:none;filter:none}html{scroll-behavior:auto}.track{animation:none;transform:translateX(calc(var(--P) * -1))}.pill::before,.menu-btn::before,.badge,.lbl,.course .t{transition:none}.fig:hover .badge{scale:none}}
+/* the teacher: name across the top, two cut-out portraits on colour panels, staggered, with the biography beside them */
+.teacher-wrap{background:var(--off);overflow:hidden}
+.teacher{--nm:min(14vw,230px);display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);grid-template-areas:"name name" "duo text";
+  column-gap:clamp(36px,4.5vw,80px);align-items:center;max-width:1560px;margin:0 auto;padding:clamp(64px,10vh,120px) clamp(24px,5vw,80px) clamp(72px,11vh,130px)}
+.t-name{grid-area:name;margin:0 0 clamp(8px,2vh,24px);text-align:center;white-space:nowrap;font:600 var(--nm)/.84 var(--serif);letter-spacing:-.015em;color:var(--char)}
+.t-name .ln{display:inline-block;padding-bottom:.06em;vertical-align:top}
+.t-name .ln + .ln{margin-left:.24em}
+.t-name .ln > span{display:inline-block}
+.t-duo{grid-area:duo;display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,28px);align-items:start}
+.pcard{margin:0}
+.pcard + .pcard{margin-top:clamp(60px,9vw,140px)}
+.pfig{position:relative;margin:0;aspect-ratio:var(--ar)}
+.pfig::before{content:"";position:absolute;left:9%;right:9%;bottom:0;top:var(--sh);background:var(--panel);border-radius:999px 999px 6px 6px;transform-origin:50% 100%}
+.pfig img{position:relative;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.p-list{list-style:none;margin:clamp(16px,2.2vh,24px) 0 0 9%;padding:0;display:grid;gap:8px;font:400 clamp(16px,1.25vw,19px)/1.35 var(--font);color:var(--char)}
+.p-list li{display:flex;gap:12px;align-items:baseline}
+.p-list li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--dot);translate:0 -2px}
+.teacher-text{grid-area:text;align-self:center}
+.t-bio{margin:0 0 clamp(30px,4.5vh,44px);max-width:30ch;font:400 clamp(20px,1.75vw,27px)/1.6 var(--font);color:var(--char)}
+.cta-oval.ghost{background:transparent}
+/* the name, once: "Silene" rises from behind its mask, "Contreras" follows a beat later (about 1.2 s in all) */
+.t-name .ln > span{transition:translate 1.2s cubic-bezier(.16,1,.3,1),opacity .9s ease}
+.t-name .ln + .ln > span{transition-delay:.2s}
+.teacher.pre .t-name .ln > span{translate:0 70%;opacity:0}
+.teacher .tv{transition:opacity .8s ease,translate .9s cubic-bezier(.22,.8,.3,1)}
+.teacher.pre .tv{opacity:0;translate:0 16px}
+.teacher-text .tv:nth-child(1){transition-delay:.5s}
+.teacher-text .tv:nth-child(2){transition-delay:.68s}
+/* portraits, every visit: the colour panel rises to the shoulder line, then Silene steps up into it, then the bullets */
+.pfig::before{transition:scale 1s cubic-bezier(.65,0,.25,1) var(--pd)}
+.pfig img{transition:opacity .9s ease calc(var(--pd) + .35s),translate 1.2s cubic-bezier(.16,1,.3,1) calc(var(--pd) + .35s)}
+.p-list{transition:opacity .8s ease calc(var(--pd) + .8s),translate .9s cubic-bezier(.22,.8,.3,1) calc(var(--pd) + .8s)}
+.pcard.ppre .pfig::before{scale:1 0}
+.pcard.ppre .pfig img{opacity:0;translate:0 50px}
+.pcard.ppre .p-list{opacity:0;translate:0 14px}
+@media (max-width:899px){
+  .teacher{--nm:13.6vw;grid-template-columns:1fr;grid-template-areas:"name" "duo" "text";padding:56px 20px 72px}
+  .t-duo{gap:6px}
+  .pcard + .pcard{margin-top:56px}
+  .p-list{font-size:15px}
+  .teacher-text{margin-top:40px}
+  .t-bio{max-width:none}
+  .teacher .cta-oval{width:100%;justify-content:center;height:58px}
+}
+@media (prefers-reduced-motion:reduce){.t-name .ln > span,.teacher .tv,.pfig::before,.pfig img,.p-list{transition:none}
+  .teacher.pre .t-name .ln > span{translate:none;opacity:1}.teacher.pre .tv{opacity:1;translate:none}
+  .pcard.ppre .pfig::before{scale:none}.pcard.ppre .pfig img,.pcard.ppre .p-list{opacity:1;translate:none}}
+/* announcement strip: the training course, gliding right to left */
+.ticker{display:flex;align-items:center;height:clamp(88px,11.9vh,112px);overflow:hidden;background:var(--brown);color:var(--cream);text-decoration:none}
+.ticker:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+.tk-track{display:flex;flex:none;width:max-content;animation:tk var(--tkDur,40s) linear infinite}
+.ticker:hover .tk-track,.ticker:focus-visible .tk-track{animation-play-state:paused}
+.tk-group{display:flex;flex:none;align-items:center}
+.tk-item{display:flex;align-items:center;white-space:nowrap;font:500 clamp(34px,3.23vw,48px)/1 var(--serif);letter-spacing:.01em}
+.tk-arrow{width:.7em;height:.7em;margin:0 clamp(48px,5.78vw,95px);color:var(--gold);flex:none}
+@keyframes tk{to{transform:translateX(-50%)}}
+.ticker.static{justify-content:center}
+.ticker.static .tk-track{animation:none}.ticker.static .tk-arrow{margin-right:0}
+@media (max-width:699px){.tk-item{font-size:32px}.tk-arrow{margin:0 37px}}
+@media (prefers-reduced-motion:reduce){.tk-track{animation:none}}
+/* collage: edge to edge, squares and ovals taking turns, with a rotating seal as the one call to action */
+.collage{background:var(--off);padding:0}
+.c-grid{display:grid;gap:0;grid-template-columns:1fr 1.15fr 1fr;
+  grid-auto-rows:max(210px,calc((100vh - var(--navH)) / 3));
+  grid-template-areas:"tl t tr" "l cta r" "bl b br"}
+.c-tile{position:relative;overflow:hidden;margin:0;background:#e9dccb}
+.c-tile img{width:100%;height:100%;object-fit:cover;transition:scale 1.2s cubic-bezier(.16,1,.3,1)}
+.c-tile:hover img{scale:1.04}
+.c-tile.oval{border-radius:50%;margin:clamp(6px,.8vw,12px)}
+/* the seal: a golden disc with a ring of words turning slowly around it */
+.c-cta{grid-area:cta;display:grid;place-items:center;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 50% 50%,var(--cream) 0 34%,transparent 34.2%),
+    repeating-radial-gradient(circle at 50% 50%,transparent 0 22px,rgb(247 185 0 / .28) 22px 23.5px),var(--off)}
+.seal{position:relative;display:grid;place-items:center;width:clamp(210px,17vw,260px);aspect-ratio:1;border-radius:50%;
+  text-decoration:none;color:var(--char)}
+.seal-ring{position:absolute;inset:0;width:100%;height:100%;animation:sealspin 22s linear infinite}
+.seal-ring text{font:500 13.5px/1 var(--font);letter-spacing:.32em;text-transform:uppercase;fill:var(--char)}
+.seal-core{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:70%;aspect-ratio:1;border-radius:50%;background:var(--gold);
+  border:1.5px solid var(--char);overflow:hidden;isolation:isolate;transition:scale .5s cubic-bezier(.22,.8,.3,1);text-align:center}
+.seal-core::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--orange);border-radius:50%;scale:0;transition:scale .6s cubic-bezier(.65,0,.25,1)}
+.seal-core b{font:600 clamp(22px,1.75vw,28px)/1 var(--serif);white-space:nowrap;letter-spacing:.01em}
+.seal-core svg{width:18px;height:18px;transition:rotate .5s cubic-bezier(.22,.8,.3,1)}
+.seal:hover .seal-core,.seal:focus-visible .seal-core{scale:1.06}
+.seal:hover .seal-core::before,.seal:focus-visible .seal-core::before{scale:1}
+.seal:hover .seal-core svg,.seal:focus-visible .seal-core svg{rotate:-45deg}
+.seal:hover .seal-ring{animation-duration:9s}
+.seal:focus-visible{outline:2px solid var(--char);outline-offset:6px}
+@keyframes sealspin{to{rotate:360deg}}
+/* reveal on every visit: squares slide up, ovals bloom open, then the seal */
+.collage .c-tile,.collage .c-cta{transition:opacity .9s ease,translate 1.1s cubic-bezier(.16,1,.3,1),scale 1.1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d) * 90ms)}
+.collage.pre .c-tile{opacity:0;translate:0 40px}
+.collage.pre .c-tile.oval{translate:none;scale:.7}
+.collage.pre .c-cta{opacity:0;scale:.9}
+@media (max-width:699px){
+  .c-grid{grid-template-columns:1fr 1fr;grid-template-areas:"tl t" "l tr" "cta cta" "bl r" "b br";
+    grid-template-rows:repeat(2,clamp(150px,46vw,210px)) clamp(240px,70vw,300px) repeat(2,clamp(150px,46vw,210px))}
+  .seal{width:220px}
+}
+@media (prefers-reduced-motion:reduce){.seal-ring{animation:none}.collage .c-tile,.collage .c-cta{transition:none}.collage.pre .c-tile,.collage.pre .c-cta{opacity:1;translate:none;scale:none}}
+/* booking: two photo bands gliding left to right around the logo and the seal */
+.booking{background:var(--off);padding:0;overflow:hidden}
+.pstrip{--h:clamp(190px,27vh,300px);overflow:hidden}
+.ps-track{display:flex;width:max-content;animation:psglide var(--dur,80s) linear infinite;animation-delay:var(--offset,0s)}
+.ps-group{display:flex;flex:none;gap:0;padding-right:0}
+.ps-tile{flex:none;height:var(--h);margin:0;overflow:hidden;background:#e9dccb}
+.ps-tile img{width:100%;height:100%;object-fit:cover}
+.ps-tile.r{width:calc(var(--h) * 1.62)}
+.ps-tile.o{width:calc(var(--h) * 1.62)}
+@keyframes psglide{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.booking.pre .ps-track,.booking .pstrip:hover .ps-track{animation-play-state:paused}
+.book-mid{display:grid;justify-items:center;gap:clamp(8px,1.4vh,16px);padding:clamp(22px,4vh,44px) 20px;
+  background:radial-gradient(circle at 50% 50%,var(--cream) 0 120px,transparent 121px),
+    repeating-radial-gradient(circle at 50% 50%,transparent 0 22px,rgb(247 185 0 / .25) 22px 23.5px),var(--off)}
+.book-logo{width:clamp(64px,6vw,92px);height:auto;filter:drop-shadow(0 10px 14px rgb(73 51 38 / .22))}
+@media (max-width:699px){
+  .pstrip{--h:170px}
+  .ps-tile.r,.ps-tile.o{width:260px}
+}
+@media (prefers-reduced-motion:reduce){.ps-track{animation:none;transform:translateX(-12%)}}
+/* footer: one great golden circle that rises and grows with the last stretch of scroll */
+.orb-foot{position:relative;background:var(--off);height:clamp(600px,calc(100vh - var(--navH) - 8px),880px);overflow:hidden}
+.orb{--p:1;position:absolute;left:50%;top:0;width:max(1240px,104vw);aspect-ratio:1;border-radius:50%;background:var(--brown);
+  transform:translate(-50%, calc((1 - var(--p)) * 62%)) scale(calc(.7 + .3 * var(--p)));transform-origin:50% 0;will-change:transform}
+.orb-in{position:relative;z-index:1;display:grid;justify-items:center;text-align:center;color:#fff;
+  width:min(1040px,100% - 48px);margin:0 auto;padding-top:clamp(36px,7vh,84px)}
+.orb-in > *{transition:opacity .7s ease,translate .8s cubic-bezier(.22,.8,.3,1)}
+.orb-foot:not(.on) .orb-in > *{opacity:0;translate:0 18px;pointer-events:none}
+.orb-foot.on .orb-in > :nth-child(2){transition-delay:.06s}.orb-foot.on .orb-in > :nth-child(3){transition-delay:.12s}
+.orb-foot.on .orb-in > :nth-child(4){transition-delay:.18s}.orb-foot.on .orb-in > :nth-child(5){transition-delay:.24s}
+.orb-foot.on .orb-in > :nth-child(6){transition-delay:.3s}
+.of-logo{width:clamp(56px,min(6vw,9vh),92px);height:auto}
+.of-kicker{margin:16px 0 6px;font:400 clamp(14px,1.1vw,16px)/1 var(--font);letter-spacing:.32em;text-transform:uppercase}
+.of-name{margin:0;font:600 clamp(40px,4.6vw,68px)/1 var(--serif);letter-spacing:.02em;text-transform:uppercase}
+.of-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:clamp(22px,3.4vh,34px) 0 0}
+.of-btn{position:relative;display:inline-flex;align-items:center;height:54px;padding:0 28px;border:1.5px solid #fff;border-radius:999px;
+  color:#fff;text-decoration:none;font:700 16px/1 var(--font);overflow:hidden;isolation:isolate}
+.of-btn::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--cream);transform:translateX(-102%);transition:transform .6s cubic-bezier(.65,0,.25,1)}
+.of-btn:hover::before,.of-btn:focus-visible::before{transform:none}
+.of-btn{transition:color .45s ease}.of-btn:hover,.of-btn:focus-visible{color:var(--brown)}
+.of-btn:focus-visible,.of-cols a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.of-rule{width:100%;height:1.5px;margin:clamp(26px,4vh,40px) 0 clamp(22px,3vh,30px);background:#fff;opacity:.55}
+.of-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,64px);width:100%;text-align:left}
+.of-cols h3{margin:0 0 12px;font:600 clamp(22px,1.8vw,27px)/1 var(--serif)}
+.of-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.of-cols a,.of-cols p{font:400 clamp(15px,1.1vw,17px)/1.45 var(--font);color:#fff;text-decoration:none;margin:0}
+.of-cols a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .4s ease}
+.of-cols a:hover{background-size:100% 1.5px}
+.of-copy{margin:clamp(22px,3.4vh,34px) 0 0;font:400 13px/1 var(--font);opacity:.7}
+@media (max-width:760px){
+  .orb-foot{height:auto;padding:30px 10px 24px}
+  .orb{position:relative;left:auto;top:auto;width:auto;aspect-ratio:auto;border-radius:200px;transform:translateY(calc((1 - var(--p)) * 30%)) scale(calc(.86 + .14 * var(--p)));transform-origin:50% 100%}
+  .orb-in{padding:64px 22px 56px;width:auto}
+  .of-btns{flex-direction:column;align-items:stretch;width:100%}
+  .of-btn{justify-content:center;height:56px}
+  .of-cols{grid-template-columns:1fr;text-align:center;gap:26px}
+  .of-cols ul{justify-items:center}
+}
+@media (prefers-reduced-motion:reduce){.orb{--p:1 !important}.orb-in > *{transition:none}.orb-foot .orb-in > *{opacity:1 !important;translate:none !important;pointer-events:auto !important}}
+/* "Esteja por dentro": Instagram Reels as a still row of covers; a Reel's embed loads only when it is opened */
+.reels{background:var(--off);padding:clamp(64px,10vh,120px) 0 clamp(56px,9vh,100px);overflow:hidden}
+.rl-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;max-width:1440px;margin:0 auto;padding:0 clamp(20px,5vw,80px) clamp(26px,4vh,40px)}
+.rl-kicker{margin:0 0 12px;font:400 14px/1 var(--font);letter-spacing:.2em;text-transform:uppercase;color:#C9541D}
+.rl-head h2{margin:0;max-width:20ch;font:600 clamp(40px,5vw,84px)/1 var(--serif);color:var(--char);text-wrap:balance}
+.rl-ig{flex:none;display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 26px;border:1.5px solid var(--char);border-radius:999px;
+  color:var(--char);text-decoration:none;font:700 16px/1 var(--font);position:relative;overflow:hidden;isolation:isolate}
+.rl-ig::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--cream);transform:translateX(-102%);transition:transform .6s cubic-bezier(.65,0,.25,1)}
+.rl-ig:hover::before,.rl-ig:focus-visible::before{transform:none}
+.rl-ig:focus-visible{outline:2px solid var(--char);outline-offset:4px}
+.rl-wrap{position:relative}
+.rl-row{list-style:none;margin:0;display:flex;gap:clamp(12px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(20px,5vw,80px);
+  padding:4px clamp(20px,5vw,80px) 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rl-row::-webkit-scrollbar{display:none}
+.rl-card{flex:0 0 clamp(200px,calc((100vw - 2 * clamp(20px,5vw,80px)) / 4.6),290px);scroll-snap-align:start;margin:0}
+.rl-open{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.rl-cover{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;border-radius:18px;background:#e9dccb}
+.rl-cover img{width:100%;height:100%;object-fit:cover;transition:scale .8s cubic-bezier(.16,1,.3,1)}
+.rl-open:hover .rl-cover img{scale:1.04}
+.rl-play{position:absolute;left:14px;top:14px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;
+  background:rgb(41 37 34 / .55);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.rl-play svg{width:16px;height:16px;margin-left:2px}
+.rl-open:focus-visible .rl-cover{outline:3px solid var(--char);outline-offset:4px}
+.rl-title{display:block;margin-top:12px;font:400 clamp(15px,1.1vw,17px)/1.4 var(--font);color:var(--char)}
+.rl-arrow{position:absolute;top:calc(50% - 40px);z-index:2;display:grid;place-items:center;width:52px;height:52px;border:1.5px solid var(--char);
+  border-radius:50%;background:var(--off);color:var(--char);cursor:pointer;transition:opacity .3s,background .3s}
+.rl-arrow:hover{background:var(--cream)}
+.rl-arrow:focus-visible{outline:2px solid var(--char);outline-offset:3px}
+.rl-arrow[disabled]{opacity:0;pointer-events:none}
+.rl-prev{left:clamp(10px,2vw,30px)}.rl-next{right:clamp(10px,2vw,30px)}
+.rl-arrow svg{width:20px;height:20px}
+@media (pointer:coarse),(max-width:699px){.rl-arrow{display:none}}
+@media (max-width:699px){.rl-head{flex-direction:column;align-items:flex-start}.rl-card{flex-basis:62vw}}
+/* the Reel modal */
+.rl-modal{width:min(440px,100vw - 24px);max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:20px;background:var(--off);color:var(--char);overflow:visible}
+.rl-modal::backdrop{background:rgb(41 37 34 / .72)}
+.rl-mbody{display:grid;gap:14px;padding:56px 18px 18px;max-height:calc(100dvh - 24px);overflow:auto}
+.rl-stage{position:relative;width:100%;aspect-ratio:9/15.5;max-height:calc(100dvh - 190px);border-radius:14px;overflow:hidden;background:#e9dccb}
+.rl-stage img,.rl-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rl-stage img{object-fit:cover}
+.rl-stage iframe{background:#fff;opacity:0;transition:opacity .4s}
+.rl-stage.ready iframe{opacity:1}
+.rl-msg{position:absolute;left:12px;right:12px;bottom:12px;margin:0;padding:12px 14px;border-radius:12px;background:rgb(248 244 238 / .94);
+  font:400 15px/1.4 var(--font);text-align:center}
+.rl-msg[hidden]{display:none}
+.rl-close{position:absolute;right:12px;top:10px;z-index:3;display:grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--char);border-radius:50%;
+  background:var(--off);color:var(--char);cursor:pointer}
+.rl-close:focus-visible{outline:2px solid var(--char);outline-offset:3px}
+.rl-close svg{width:18px;height:18px}
+.rl-modal .rl-ig{justify-content:center;width:100%}
+@media (prefers-reduced-motion:reduce){.rl-cover img,.rl-ig::before,.rl-stage iframe{transition:none}}
+/* booking orbit: "Agende já" as the sun, two soft-gold rings, photos sitting on them like planets */
+@property --sw{syntax:"<angle>";inherits:false;initial-value:360deg}
+@property --da{syntax:"<angle>";inherits:false;initial-value:0deg}
+.orbit-sec{position:relative;z-index:1;background:var(--off);padding:clamp(36px,6vh,72px) 0;overflow-x:clip}
+.orbit{--S:max(320px,min(880px,calc(100vw - 24px),calc(100svh - var(--navH) - 72px)));--ri:calc(var(--S) * .25);--ro:calc(var(--S) * .385);
+  --l:.26;--m:.2;--s2:.15;--s:.12;--sun:.29;
+  position:relative;width:var(--S);height:var(--S);margin:0 auto}
+.ob-ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1.5px solid rgb(247 185 0 / .55);translate:-50% -50%;
+  -webkit-mask:conic-gradient(from -90deg,#000 var(--sw),transparent 0);mask:conic-gradient(from -90deg,#000 var(--sw),transparent 0);
+  transition:--sw 1.3s cubic-bezier(.65,0,.25,1)}
+.ob-ri{width:calc(var(--ri) * 2);height:calc(var(--ri) * 2)}
+.ob-ro{width:calc(var(--ro) * 2);height:calc(var(--ro) * 2);transition-delay:.15s}
+.ob-sun{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:2}
+.orbit .seal{width:calc(var(--S) * var(--sun))}
+.ob-t{--d:calc(var(--S) * var(--k));position:absolute;z-index:3;left:calc(50% + cos(var(--a) + var(--da)) * var(--r));top:calc(50% + sin(var(--a) + var(--da)) * var(--r));
+  width:var(--d);height:var(--d);margin:calc(var(--d) / -2) 0 0 calc(var(--d) / -2);padding:0;border:0;border-radius:50%;background:#e9dccb;cursor:zoom-in;
+  box-shadow:0 14px 30px -14px rgb(73 51 38 / .45);
+  transition:scale 1.15s cubic-bezier(.45,0,.2,1),box-shadow 1.15s cubic-bezier(.45,0,.2,1),opacity .8s ease,--da 1.3s cubic-bezier(.16,1,.3,1)}
+.ob-t.l{--k:var(--l)}.ob-t.m{--k:var(--m)}.ob-t.s2{--k:var(--s2)}.ob-t.s{--k:var(--s)}
+.ob-t img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.ob-plus svg{width:55%;height:55%}
+.ob-plus{position:absolute;right:calc(14.6% - 15px);bottom:calc(14.6% - 15px);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  background:var(--gold);color:var(--char);font:600 20px/1 var(--font);box-shadow:0 0 0 3px var(--off);opacity:0;scale:.5;transition:opacity .6s ease .2s,scale 1.15s cubic-bezier(.45,0,.2,1)}
+.ob-t:hover,.ob-t:focus-visible{scale:1.07;z-index:6}
+/* with a mouse, hovering a photo grows it to about 40% of the orbit, no click needed (a click still opens the full photo) */
+@media (hover:hover) and (pointer:fine){
+  /* the image grows, not the button: the hover target stays the small circle, so neighbours remain reachable */
+  .ob-t{--hz:calc(.6 / var(--k))}
+  .ob-t img{position:relative;pointer-events:none;transition:scale 1.15s cubic-bezier(.45,0,.2,1),box-shadow 1.15s cubic-bezier(.45,0,.2,1)}
+  .ob-t:hover,.ob-t:focus-visible{scale:1;box-shadow:none}
+  .ob-t:hover img,.ob-t:focus-visible img{scale:var(--hz);box-shadow:0 calc(24px / var(--hz)) calc(50px / var(--hz)) calc(-20px / var(--hz)) rgb(73 51 38 / .5)}
+  .ob-plus{transition:opacity .6s ease .2s,scale 1.15s cubic-bezier(.45,0,.2,1),translate 1.15s cubic-bezier(.45,0,.2,1)}
+  .orbit .ob-t:hover .ob-plus,.orbit .ob-t:focus-visible .ob-plus{scale:1;translate:calc((var(--hz) - 1) * var(--d) * .354) calc((var(--hz) - 1) * var(--d) * .354)}
+}
+.ob-t:hover .ob-plus,.ob-t:focus-visible .ob-plus{opacity:1;scale:1}
+.ob-t:focus-visible{outline:2px solid var(--char);outline-offset:8px}
+@media (hover:none){.ob-plus{opacity:1;scale:1}}
+/* entrance (once): rings draw, then each photo glides a little along its orbit and settles */
+.orbit-sec.opre .ob-ring{--sw:0deg}
+.orbit-sec.opre .ob-t{opacity:0;scale:.6;--da:-24deg}
+.orbit-sec:not(.opre) .ob-t{transition-delay:calc(.75s + var(--i) * .14s)}
+.orbit-sec.settled .ob-t{transition-delay:0s}
+@media (max-width:699px){
+  .orbit{--S:calc(100vw - 16px);--ri:calc(var(--S) * .27);--ro:calc(var(--S) * .38);--l:.24;--m:.2;--s2:.16;--s:.13;--sun:.36}
+  .orbit .seal-core b{font-size:17px}.orbit .seal-core{gap:4px}.orbit .seal-core svg{width:14px;height:14px}
+  .ob-plus{width:26px;height:26px;font-size:17px;right:calc(14.6% - 13px);bottom:calc(14.6% - 13px)}
+}
+/* lightbox */
+.ob-box{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden}
+.ob-box::backdrop{background:rgb(41 37 34 / .8);animation:obfade .35s ease}
+@keyframes obfade{from{opacity:0}}
+.ob-full{position:fixed;border-radius:10px;object-fit:contain;box-shadow:0 30px 80px -30px rgb(0 0 0 / .6);transform-origin:0 0}
+.ob-close{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;display:grid;place-items:center;width:48px;height:48px;border:1.5px solid var(--cream);border-radius:50%;
+  background:rgb(41 37 34 / .55);color:var(--cream);cursor:pointer}
+.ob-close svg{width:20px;height:20px}
+.ob-close:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.ob-ring,.ob-t,.ob-plus{transition:none}.orbit-sec.opre .ob-ring{--sw:360deg}.orbit-sec.opre .ob-t{opacity:1;scale:1;--da:0deg}.ob-box::backdrop{animation:none}}
+/* public build: the review-only preview bar is hidden */
+.pv{display:none !important}
+</style>
+</head>
+<body>
+<span id="topo"></span>
+<header class="site-head">
+  <div class="bar" id="bar" aria-hidden="true"></div>
+
+  <div class="stage" id="stage">
+    <div class="row">
+      <div class="half l"></div>
+      <a class="fig" id="fig" href="#topo" aria-label="Casa Puro Néctar, voltar ao início"><span class="badge"><img src="img/figura.svg" alt=""></span></a>
+      <div class="half r"></div>
+    </div>
+
+    <h1 class="title" id="title"><span><span class="w">Casa Puro</span></span> <span><span class="w">Néctar</span></span></h1>
+
+    <nav class="cta" id="cta" aria-label="Agendamentos">
+      <div class="pair">
+      <a class="btn b1" data-k="yoga" href="#agende-yoga"><span class="pill"><span class="lbl">Agende Yoga</span></span></a>
+      <a class="btn b2" data-k="pilates" href="#agende-pilates"><span class="pill"><span class="lbl">Agende Pilates</span></span></a>
+      </div>
+      <a class="course" data-k="formacao" href="#formacao"><span class="t">Curso de Formação – Professores de Yoga<span aria-hidden="true">&nbsp;↗</span></span></a>
+    </nav>
+  </div>
+
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">
+    <span>Agendar</span>
+    <svg class="mi-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <svg class="mi-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <ul class="menu" id="menu" aria-label="Agendar">
+    <li><a data-k="yoga" href="#agende-yoga" ><span>Agende Yoga</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+    <li><a data-k="pilates" href="#agende-pilates" ><span>Agende Pilates</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+    <li><a data-k="formacao" href="#formacao" ><span>Curso de Formação – Professores de Yoga</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+  </ul>
+</header>
+
+<div class="pv" id="pv" role="group" aria-label="Prévia: comparar versões">
+  <span>Prévia</span>
+  <button type="button" data-set="v" data-v="a" aria-pressed="true">Scroll reveal</button>
+  <button type="button" data-set="v" data-v="b" aria-pressed="false">No photos</button>
+  <button type="button" id="replay" class="rp">↻ Replay intro</button>
+</div>
+
+<main>
+  <div class="spacer" aria-hidden="true"></div>
+  <section class="studio pre tpre" id="sobre" aria-labelledby="studio-h">
+    <div class="postcard">
+      <h2 id="studio-h">Casa Puro Néctar</h2>
+      <figure class="shop">
+        <img src="img/fachada.jpg" width="1545" height="1018" alt="Fachada da Casa Puro Néctar: casa de telhado de barro com janelas em arco, grade laranja vazada, a placa Yoga &amp; Pilates no centro e o portão de entrada no número 589" loading="eager">
+        <figcaption class="addr">Rua Vaz Muniz, 589 – Jardim França – São Paulo/SP</figcaption>
+      </figure>
+    </div>
+    <p class="mission-copy">A Casa Puro Néctar reúne yoga, pilates e outras práticas que convidam a mover o corpo com consciência, a desacelerar a mente e nutrir nossa essência.</p>
+  </section>
+  <div class="offers">
+    <section class="offer pre" id="pilates" aria-labelledby="pilates-h">
+      <figure class="arch">
+        <div class="arch-frame"><img src="img/pilates-pb.jpg" width="512" height="540" alt="Sri Lakshmi conduzindo uma aula de Pilates, em pé com um braço erguido, diante de um pôster de anatomia; foto em preto e branco" loading="lazy" style="object-position:58% 30%"></div>
+        <figcaption>Pilates</figcaption>
+      </figure>
+      <div class="offer-text">
+        <p class="eyebrow rv2">01 · Corpo em movimento</p>
+        <h2 class="rv2" id="pilates-h">Pilates</h2>
+        <p class="lead rv2">Exercícios precisos e conscientes que fortalecem o centro do corpo, melhoram a postura e trazem leveza aos movimentos do dia a dia, com atenção à respiração, ao alinhamento e ao seu ritmo.</p>
+        <p class="trial rv2"><span>Aula experimental</span> <strong>R$ 35</strong></p>
+        <div class="rv2"><a class="cta-oval" data-k="pilates" href="#agende-pilates"><span>Agende Pilates</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </section>
+    <section class="offer rev pre" id="yoga" aria-labelledby="yoga-h">
+      <figure class="arch">
+        <div class="arch-frame"><img src="img/camelo.jpg" width="466" height="654" alt="Sri Lakshmi em postura de camelo, ajoelhada com o tronco arqueado para trás" loading="lazy" style="object-position:50% 70%"></div>
+        <figcaption>Yoga</figcaption>
+      </figure>
+      <div class="offer-text">
+        <p class="eyebrow rv2">02 · Respiração e presença</p>
+        <h2 class="rv2" id="yoga-h">Yoga</h2>
+        <p class="lead rv2">Uma prática que une respiração, postura e presença. Entre movimento e quietude, o yoga convida a desacelerar, cultivar equilíbrio e reencontrar a própria essência.</p>
+        <p class="trial rv2"><span>Aula experimental</span> <strong>R$ 35</strong></p>
+        <div class="rv2"><a class="cta-oval" data-k="yoga" href="#agende-yoga"><span>Agende Yoga</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </section>
+  </div>
+  <div class="teacher-wrap">
+    <section class="teacher pre" id="professora" aria-labelledby="teacher-h">
+      <h2 class="t-name" id="teacher-h"><span class="ln"><span>Silene</span></span><span class="ln"><span>Contreras</span></span></h2>
+      <div class="t-duo">
+        <div class="pcard ppre" style="--pd:0s">
+          <figure class="pfig" style="--ar:902/1026;--sh:21.5%;--panel:var(--orange)"><img src="img/silene-sorrindo-recorte.webp" width="902" height="1026" alt="Silene Contreras sorrindo, de braços cruzados, de blusa azul" loading="lazy"></figure>
+          <ul class="p-list" style="--dot:var(--orange)"><li>Fundadora da Casa Puro Néctar</li><li>Educadora física</li></ul>
+        </div>
+        <div class="pcard ppre" style="--pd:.25s">
+          <figure class="pfig" style="--ar:958/1090;--sh:25.5%;--panel:var(--gold)"><img src="img/silene-namaste-recorte.webp" width="958" height="1090" alt="Silene Contreras de olhos fechados, com as mãos unidas em namastê" loading="lazy"></figure>
+          <ul class="p-list" style="--dot:var(--gold)"><li>Yoga e pilates postural</li><li>Filosofia védica</li></ul>
+        </div>
+      </div>
+      <div class="teacher-text">
+        <p class="t-bio tv">Fundadora e professora do espaço, Silene promove saúde, qualidade de vida e transformação pessoal. É educadora física, professora de yoga e pilates postural, especialista em postura, fisiologia do exercício, dança circular e Thai Massage, e facilitadora de filosofia védica.</p>
+        <div class="tv"><a class="cta-oval ghost" data-k="silene" href="#sobre-silene"><span>Mais sobre Silene</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </section>
+  </div>
+  <a class="ticker" data-k="formacao" href="#formacao" aria-label="Curso de formação de professores de yoga">
+    <span class="tk-track" aria-hidden="true"><span class="tk-group"><span class="tk-item">Curso de formação de professores de yoga<svg class="tk-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></span></span></span>
+  </a>
+  <section class="reels" id="instagram" aria-labelledby="reels-h">
+    <div class="rl-head">
+      <div><p class="rl-kicker">Esteja por dentro</p><h2 id="reels-h">De perto, com Silene e seus alunos</h2></div>
+      <a class="rl-ig" href="https://www.instagram.com/casapuronectar_yogapilates/" target="_blank" rel="noopener">Ver no Instagram <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="rl-wrap">
+      <button type="button" class="rl-arrow rl-prev" aria-label="Reels anteriores" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <ul class="rl-row" role="list">
+        <li class="rl-card"><button type="button" class="rl-open" data-id="DewdMmoRQam" aria-label="Abrir o Reel: Conheçam a Casa Puro Néctar">
+          <span class="rl-cover"><img src="img/reels/reel-6.jpg" width="600" height="840" alt="" loading="lazy"><span class="rl-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span>
+          <span class="rl-title">Conheçam a Casa Puro Néctar</span></button></li>
+        <li class="rl-card"><button type="button" class="rl-open" data-id="DYVmrOJRZJy" aria-label="Abrir o Reel: Por que comecei a dar aulas de yoga">
+          <span class="rl-cover"><img src="img/reels/reel-4.jpg" width="600" height="840" alt="" loading="lazy"><span class="rl-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span>
+          <span class="rl-title">Por que comecei a dar aulas de yoga</span></button></li>
+        <li class="rl-card"><button type="button" class="rl-open" data-id="Df25q25BohI" aria-label="Abrir o Reel: Yoga é…">
+          <span class="rl-cover"><img src="img/reels/reel-7.jpg" width="600" height="840" alt="" loading="lazy"><span class="rl-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span>
+          <span class="rl-title">Yoga é…</span></button></li>
+        <li class="rl-card"><button type="button" class="rl-open" data-id="Dgqm1nRzzMe" aria-label="Abrir o Reel: Desafio da semana: eu e minhas 2 alunas">
+          <span class="rl-cover"><img src="img/reels/reel-9.jpg" width="600" height="840" alt="" loading="lazy"><span class="rl-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span>
+          <span class="rl-title">Desafio da semana: eu e minhas 2 alunas</span></button></li>
+        <li class="rl-card"><button type="button" class="rl-open" data-id="DZH68BmRrPo" aria-label="Abrir o Reel: Curso de yoga dos sonhos">
+          <span class="rl-cover"><img src="img/reels/reel-5.jpg" width="600" height="840" alt="" loading="lazy"><span class="rl-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span>
+          <span class="rl-title">Curso de yoga dos sonhos</span></button></li>
+        <li class="rl-card"><button type="button" class="rl-open" data-id="DXK2IWvEYYo" aria-label="Abrir o Reel: Eu indico: Pilates ou Yoga?">
+          <span class="rl-cover"><img src="img/reels/reel-1.jpg" width="600" height="840" alt="" loading="lazy"><span class="rl-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span>
+          <span class="rl-title">Eu indico: Pilates ou Yoga?</span></button></li>
+        <li class="rl-card"><button type="button" class="rl-open" data-id="DXu4mQMAMYt" aria-label="Abrir o Reel: Como percebo que o aluno avança no yoga">
+          <span class="rl-cover"><img src="img/reels/reel-2.jpg" width="600" height="840" alt="" loading="lazy"><span class="rl-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span>
+          <span class="rl-title">Como percebo que o aluno avança no yoga</span></button></li>
+        <li class="rl-card"><button type="button" class="rl-open" data-id="DYPwidGxYE-" aria-label="Abrir o Reel: O curso de formação em yoga que você sempre sonhou">
+          <span class="rl-cover"><img src="img/reels/reel-3.jpg" width="600" height="840" alt="" loading="lazy"><span class="rl-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span>
+          <span class="rl-title">O curso de formação em yoga que você sempre sonhou</span></button></li>
+        <li class="rl-card"><button type="button" class="rl-open" data-id="DgI7JSXB-Pi" aria-label="Abrir o Reel: Yoga não é só um momento gostoso">
+          <span class="rl-cover"><img src="img/reels/reel-8.jpg" width="600" height="840" alt="" loading="lazy"><span class="rl-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span>
+          <span class="rl-title">Yoga não é só um momento gostoso</span></button></li>
+      </ul>
+      <button type="button" class="rl-arrow rl-next" aria-label="Próximos Reels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <dialog class="rl-modal" aria-label="Reel do Instagram">
+      <div class="rl-mbody">
+        <button type="button" class="rl-close" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div class="rl-stage"><img alt=""><p class="rl-msg" hidden>Assista a este Reel no Instagram.</p></div>
+        <a class="rl-ig rl-reel-link" href="https://www.instagram.com/casapuronectar_yogapilates/" target="_blank" rel="noopener">Ver no Instagram <span aria-hidden="true">↗</span></a>
+      </div>
+    </dialog>
+  </section>
+  <section class="orbit-sec opre" id="agende" aria-label="Agende sua aula">
+    <div class="orbit">
+      <span class="ob-ring ob-ri" aria-hidden="true"></span><span class="ob-ring ob-ro" aria-hidden="true"></span>
+      <button type="button" class="ob-t l" style="--i:0;--a:201deg;--r:var(--ro)" data-full="img/col-aula-alongamento.jpg" data-w="1012" data-h="674" aria-label="Ampliar foto: Turma em aula no tapete azul, alongando braços e pernas">
+        <img src="img/col-aula-alongamento.jpg" width="1012" height="674" alt="" loading="lazy" style="object-position:50% 45%"><span class="ob-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span></button>
+      <button type="button" class="ob-t m" style="--i:1;--a:19deg;--r:var(--ro)" data-full="img/silene-retrato.jpg" data-w="764" data-h="970" aria-label="Ampliar foto: Silene Contreras, fundadora e professora da Casa Puro Néctar">
+        <img src="img/silene-retrato.jpg" width="764" height="970" alt="" loading="lazy" style="object-position:50% 30%"><span class="ob-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span></button>
+      <button type="button" class="ob-t s2" style="--i:2;--a:282deg;--r:var(--ro)" data-full="img/col-roda-relaxamento.jpg" data-w="1024" data-h="478" aria-label="Ampliar foto: Alunos deitados em roda no tapete, em relaxamento">
+        <img src="img/col-roda-relaxamento.jpg" width="1024" height="478" alt="" loading="lazy" style="object-position:50% 50%"><span class="ob-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span></button>
+      <button type="button" class="ob-t s2" style="--i:3;--a:126deg;--r:var(--ro)" data-full="img/col-meditacao-plantas.jpg" data-w="454" data-h="590" aria-label="Ampliar foto: Grupo meditando sentado entre plantas">
+        <img src="img/col-meditacao-plantas.jpg" width="454" height="590" alt="" loading="lazy" style="object-position:50% 45%"><span class="ob-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span></button>
+      <button type="button" class="ob-t s2" style="--i:4;--a:80deg;--r:var(--ro)" data-full="img/col-aula-relaxamento.jpg" data-w="1016" data-h="664" aria-label="Ampliar foto: Turma deitada no tapete em relaxamento, com o logotipo da Casa Puro Néctar na parede">
+        <img src="img/col-aula-relaxamento.jpg" width="1016" height="664" alt="" loading="lazy" style="object-position:50% 55%"><span class="ob-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span></button>
+      <button type="button" class="ob-t s" style="--i:5;--a:158deg;--r:var(--ri)" data-full="img/col-gesto-maos.jpg" data-w="720" data-h="764" aria-label="Ampliar foto: Silene de olhos fechados, com a mão aberta em um gesto suave durante a prática">
+        <img src="img/col-gesto-maos.jpg" width="720" height="764" alt="" loading="lazy" style="object-position:50% 40%"><span class="ob-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span></button>
+      <button type="button" class="ob-t s" style="--i:6;--a:331deg;--r:var(--ri)" data-full="img/col-lirios.jpg" data-w="662" data-h="882" aria-label="Ampliar foto: Duas mulheres sorrindo de braços erguidos, segurando lírios">
+        <img src="img/col-lirios.jpg" width="662" height="882" alt="" loading="lazy" style="object-position:50% 35%"><span class="ob-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span></button>
+      <button type="button" class="ob-t s" style="--i:7;--a:251deg;--r:var(--ri)" data-full="img/col-aula-sentados.jpg" data-w="1006" data-h="666" aria-label="Ampliar foto: Silene conduzindo a aula sentada, de frente para a turma no estúdio">
+        <img src="img/col-aula-sentados.jpg" width="1006" height="666" alt="" loading="lazy" style="object-position:35% 50%"><span class="ob-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span></button>
+      <button type="button" class="ob-t s" style="--i:8;--a:49deg;--r:var(--ri)" data-full="img/parede.jpg" data-w="708" data-h="766" aria-label="Ampliar foto: Silene no estúdio, diante do logotipo da Casa Puro Néctar pintado na parede">
+        <img src="img/parede.jpg" width="708" height="766" alt="" loading="lazy" style="object-position:40% 30%"><span class="ob-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span></button>
+      <div class="ob-sun">
+      <a class="seal" data-k="agende" href="#agende-ja">
+          <svg class="seal-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sealpath" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
+            <text><textPath href="#sealpath" textLength="510">Yoga · Pilates · Meditação · Casa Puro Néctar ·</textPath></text></svg>
+          <span class="seal-core"><b>Agende já</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+    <dialog class="ob-box" aria-label="Foto ampliada">
+      <img class="ob-full" alt="">
+      <button type="button" class="ob-close" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </dialog>
+  </section>
+</main>
+<footer class="orb-foot" id="contato">
+  <div class="orb">
+    <div class="orb-in">
+      <img class="of-logo" src="img/figura.svg" width="92" height="120" alt="">
+      <p class="of-kicker">Yoga · Pilates</p>
+      <p class="of-name">Casa Puro Néctar</p>
+      <div class="of-btns">
+        <a class="of-btn" data-k="yoga" href="#agende-yoga">Agende Yoga</a>
+        <a class="of-btn" data-k="pilates" href="#agende-pilates">Agende Pilates</a>
+        <a class="of-btn" data-k="formacao" href="#formacao">Curso de Formação ↗</a>
+      </div>
+      <div class="of-rule" aria-hidden="true"></div>
+      <div class="of-cols">
+        <nav aria-label="Práticas"><h3>Práticas</h3><ul>
+          <li><a href="#yoga">Yoga</a></li>
+          <li><a href="#pilates">Pilates</a></li>
+          <li><a data-k="formacao" href="#formacao">Curso de formação de professores de yoga</a></li></ul></nav>
+        <div><h3>Contato</h3><ul>
+          <li><a href="https://wa.me/5511932420928" target="_blank" rel="noopener">WhatsApp · 11 93242-0928</a></li>
+          <li><a href="https://www.instagram.com/casapuronectar_yogapilates/" target="_blank" rel="noopener">Instagram · @casapuronectar_yogapilates</a></li></ul></div>
+        <div><h3>Endereço</h3><p>Rua Vaz Muniz, 589<br>Jardim França · São Paulo/SP</p></div>
+      </div>
+      <p class="of-copy">© 2026 Casa Puro Néctar</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  // Fill these in when the booking and training links arrive.
+  const LINKS = { yoga: "", pilates: "", formacao: "", silene: "", agende: "", instagram: "" };
+
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  for (const a of $$("[data-k]")) {
+    const u = LINKS[a.dataset.k];
+    if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener"; }
+  }
+
+  const root = document.documentElement, stage = $("#stage"), bar = $("#bar");
+  const pv = $("#pv"), fig = $("#fig"), title = $("#title"), spans = $$("#title > span"), btns = $$(".cta .btn, .cta .course");
+  const phs = $$(".half"), menuBtn = $("#menuBtn"), menu = $("#menu");
+
+  // Photo strip: each half holds a looping track; the right half shows the same track shifted by half the strip,
+  // so the two halves read as one continuous strip drifting left to right behind the figure.
+  const PH = [
+    { src: "img/camelo.jpg", pos: "55% 45%", alt: "Sri Lakshmi em postura de camelo, ajoelhada com o tronco arqueado para trás" },
+    { src: "img/aula-yoga.jpg", pos: "50% 50%", alt: "Alunas em aula de yoga, de olhos fechados e mãos unidas em frente ao peito" },
+    { src: "img/meditacao.jpg", pos: "30% 55%", alt: "Sri Lakshmi meditando sentada de pernas cruzadas junto à janela do estúdio" },
+    { src: "img/parede.jpg", pos: "45% 40%", alt: "Sri Lakshmi no estúdio, diante do logotipo da Casa Puro Néctar pintado na parede" }
+  ];
+  const track = (cls, seq, altAt) => `<div class="track ${cls}">` + Array.from({ length: 12 }, (_, i) => {
+    const ph = PH[seq[i % 4]];
+    return `<img src="${ph.src}" style="object-position:${ph.pos}" alt="${altAt.includes(i) ? ph.alt : ""}" draggable="false">`;
+  }).join("") + "</div>";
+  phs[0].innerHTML = track("d", [0, 1, 2, 3], [4, 5]) + track("m1", [0, 2, 1, 3], [4]) + track("m2", [1, 3, 0, 2], [4]);
+  phs[1].innerHTML = track("d", [0, 1, 2, 3], [6, 7]) + track("m1", [0, 2, 1, 3], [5]) + track("m2", [1, 3, 0, 2], [5]);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const smooth = t => t * t * (3 - 2 * t);
+  const win = (p, a, b) => smooth(clamp((p - a) / (b - a)));
+  const mix = (a, b, t) => a + (b - a) * t;
+  const START = [248, 244, 238], CHAR = [41, 37, 34];
+
+  let G = null, last = -1, rmState = null, raf = 0;
+
+  // Title runs edge to edge: size it so its widest line fills the viewport minus a slim margin.
+  function fitTitle() {
+    title.style.fontSize = "100px";
+    const vw = stage.clientWidth, margin = Math.max(12, vw * 0.018);
+    const lineW = vw < 700 ? Math.max(...spans.map(s => s.getBoundingClientRect().width)) : title.getBoundingClientRect().width;
+    const size = Math.min(100 * (vw - 2 * margin) / lineW, innerHeight * 0.24);
+    title.style.fontSize = size.toFixed(2) + "px";
+  }
+
+  function measure() {
+    for (const el of [fig, ...spans, ...btns, ...phs]) { el.style.transform = ""; el.style.opacity = ""; el.style.visibility = ""; el.style.clipPath = ""; }
+    title.style.removeProperty("--tc");
+    fitTitle();
+    const vw = innerWidth, vh = innerHeight, narrow = vw < 700;
+    const navH = narrow ? 64 : 84, pad = narrow ? 16 : 32;
+    const D = Math.max(200, vh - navH);
+    const Rv = root.dataset.v === "a" ? Math.round(vh * 0.7) : 0;
+    root.style.setProperty("--R", Rv + "px");
+
+    // logo
+    const lr = fig.getBoundingClientRect();
+    const lh = navH - (narrow ? 10 : 12), ls = lh / lr.height, lw = lr.width * ls;
+    const logo = { dx: vw / 2 - (lr.left + lr.width / 2), dy: navH / 2 - (lr.top + lr.height / 2), s: ls };
+
+    // title: each word group flies to its place in a one-line brand name
+    const fs = parseFloat(getComputedStyle(title).fontSize);
+    const navFs = narrow ? 16 : 23, ts = navFs / fs;
+    const r = spans.map(s => s.getBoundingClientRect());
+    const space = fs * 0.3;
+    const oneLineW = (r[0].width + space + r[1].width) * ts;
+    const logoLeft = vw / 2 - lw / 2;
+    const stacked = pad + oneLineW > logoLeft - 20;
+    const tgt = stacked
+      ? [{ x: pad, y: navH / 2 - r[0].height * ts }, { x: pad, y: navH / 2 }]
+      : [{ x: pad, y: navH / 2 - r[0].height * ts / 2 }, { x: pad + (r[0].width + space) * ts, y: navH / 2 - r[1].height * ts / 2 }];
+    const words = r.map((q, i) => ({ dx: tgt[i].x - q.left, dy: tgt[i].y - q.top, s: ts }));
+    const titleRight = pad + (stacked ? Math.max(r[0].width, r[1].width) * ts : oneLineW);
+
+    // buttons: compact row on the right, or fold into the menu
+    const br = btns.map(b => b.getBoundingClientRect());
+    const bs = 12.5 / 20, gap = 10;
+    const rowW = br.reduce((t, q) => t + q.width * bs, 0) + gap * (br.length - 1);
+    const roomLeft = vw / 2 + lw / 2 + 28;
+    const useMenu = true;   // the bar always carries one "Agendar" oval on the right
+    let x = vw - pad - rowW;
+    const buttons = br.map(q => {
+      if (useMenu) {
+        const m = { x: vw - pad - 40, y: navH / 2 };
+        return { dx: m.x - (q.left + q.width / 2), dy: m.y - (q.top + q.height / 2), s: 0.25, cx: q.width / 2, cy: q.height / 2 };
+      }
+      const o = { dx: x - q.left, dy: navH / 2 - q.height * bs / 2 - q.top, s: bs, cx: 0, cy: 0 };
+      x += q.width * bs + gap; return o;
+    });
+
+    // photos glide out past the edges
+    const photos = phs.map(p => {
+      const q = p.getBoundingClientRect(), left = p.classList.contains("l");
+      return { dx: left ? -(q.right + 60) : vw - q.left + 60, rot: left ? -4 : 4 };
+    });
+
+    menuBtn.classList.toggle("on", false);
+    if (!useMenu) closeMenu();
+    G = { vw, vh, D, R: Rv, navH, logo, words, buttons, photos, useMenu };
+    last = -1;
+  }
+
+  function apply(p, r, rm) {
+    const g = G;
+    // version A: the strip opens outward from behind the badge as the visitor starts scrolling
+    const eR = rm ? r : win(r, 0, 1);
+    phs.forEach((el, i) => {
+      const k = ((1 - eR) * 100).toFixed(2) + "%";
+      el.style.clipPath = rm ? "" : (i ? `inset(0 ${k} 0 0)` : `inset(0 0 0 ${k})`);
+      el.style.opacity = eR;
+    });
+    // the brand name, the badge and the Agendar oval all land at p = S
+    const S = 0.95, eL = win(p, 0, S), eT = win(p, 0.06, S), eB = win(p, 0.08, S);
+
+    // the strip stays one band: it keeps drifting right (plus a little extra with the scroll)
+    // and rides up and out with the orange hero instead of splitting apart
+    const clear = win(p, 0.8, 1), edge = g.vh - p * g.D;
+    const glide = p * g.vw * 0.12;
+    phs.forEach(el => {
+      el.style.transform = `translate3d(${glide.toFixed(1)}px,${(edge - g.vh).toFixed(1)}px,0)`;
+      el.style.visibility = edge <= g.navH + 1 ? "hidden" : "";
+    });
+    stage.classList.toggle("still", edge <= g.navH + 1 || eR <= 0);
+
+    const L = g.logo;
+    fig.style.transform = `translate3d(${L.dx * eL}px,${L.dy * eL}px,0) scale(${mix(1, L.s, eL)})`;
+    pv.classList.toggle("away", scrollY > 24);
+
+
+    spans.forEach((el, i) => {
+      const w = g.words[i];
+      el.style.transform = `translate3d(${w.dx * eT}px,${w.dy * eT}px,0) scale(${mix(1, w.s, eT)})`;
+    });
+
+
+    btns.forEach((el, i) => {
+      const b = g.buttons[i], s = mix(1, b.s, eB);
+      // origin is top-left; keep the button's centre on its path when folding into the menu
+      const ox = b.cx * (1 - s), oy = b.cy * (1 - s);
+      el.style.transform = `translate3d(${b.dx * eB + ox}px,${b.dy * eB + oy}px,0) scale(${s})`;
+      if (g.useMenu) {
+        const f = 1 - win(p, 0.02, 0.22);
+        el.style.opacity = f;
+        el.style.visibility = f <= 0 ? "hidden" : "";
+      } else { el.style.opacity = ""; el.style.visibility = ""; }
+    });
+
+    // the orange hero scrolls up 1:1 with the page, so its lower edge meets the first section;
+    // near the end it clears the bar as well, leaving the off-white bar behind the settled nav
+    stage.style.setProperty("--oy", (edge - g.vh).toFixed(1) + "px");
+    stage.style.setProperty("--ot", (g.navH * clear - (edge - g.vh)).toFixed(1) + "px");
+    revealStudio(edge);
+    // the bar and the brand name change together as the orange edge passes behind the bar
+    const t = smooth(clamp((clear - 0.3) / 0.4));
+    title.style.setProperty("--tc", `rgb(${START.map((v, i) => Math.round(mix(v, CHAR[i], t)))})`);
+    bar.style.setProperty("--a", t);
+    const mo = win(p, 0.6, S);
+    menuBtn.style.setProperty("--mo", mo);
+    menuBtn.classList.toggle("on", mo > 0);
+    if (mo <= 0) closeMenu();
+  }
+
+  const studio = $(".studio"), shop = $(".shop");
+  const studioText = $(".studio h2");
+  // storefront crop (desktop): scale and offset the photo so the Yoga & Pilates sign sits on the page's
+  // vertical centre line, under the navbar logo, trimming as little of the photo as possible
+  const shopImg = $(".shop img"), IW = 1545, IH = 1018, SIGN_X = 820, TOP_Y = 205;
+  function layoutShop() {
+    shopImg.removeAttribute("style"); return;   // postcard layout shows the full frame (kept for the street-level version)
+    root.style.setProperty("--bandH", $(".band").offsetHeight + "px");
+    const r = shop.getBoundingClientRect(), fw = r.width, fh = r.height;
+    const cx = innerWidth / 2 - r.left;                       // page centre inside the frame
+    const sc = Math.max(fw / IW, fh / IH, cx / SIGN_X, (fw - cx) / (IW - SIGN_X));
+    const left = cx - SIGN_X * sc;
+    const top = Math.min(0, Math.max(fh - IH * sc, -TOP_Y * sc));   // keep the roofline and the whole sign in view
+    Object.assign(shopImg.style, { width: (IW * sc) + "px", height: (IH * sc) + "px", left: left + "px", top: top + "px" });
+  }
+  let lastEdge = 0;
+  (function splitMission() {
+    const m = $(".mission-copy"), txt = m.textContent.trim();
+    m.setAttribute("aria-label", txt);
+    m.textContent = "";
+    txt.split(/\s+/).forEach((w, i) => {
+      const sp = document.createElement("span");
+      sp.className = "mw"; sp.setAttribute("aria-hidden", "true");
+      sp.style.setProperty("--i", i); sp.textContent = w;
+      m.append(sp, " ");
+    });
+  })();
+  function revealStudio(edge) {
+    lastEdge = edge;
+    // replay: once the section is completely out of sight (under the orange, below or above the screen), reset it
+    const sr = studio.getBoundingClientRect();
+    if (!reduce.matches && (edge >= innerHeight - 1 || sr.top >= innerHeight || sr.bottom <= 0)) {
+      studio.classList.add("pre", "tpre");
+      return;
+    }
+    // photo: once 40% of it is on screen and clear of the orange, so the whole arrival is seen
+    if (studio.classList.contains("pre")) {
+      const q = shop.getBoundingClientRect();
+      if (reduce.matches || (edge <= q.top + 1 && q.top + q.height * 0.3 < innerHeight)) studio.classList.remove("pre");
+    }
+    // text: heading, address, then the mission writing itself, once the heading is well on screen
+    if (studio.classList.contains("tpre") && !studio.classList.contains("pre")) {
+      const t = studioText.getBoundingClientRect();
+      if (reduce.matches || (edge <= t.top && t.top < innerHeight * 0.95)) studio.classList.remove("tpre");
+    }
+  }
+  let introArmed = false;
+  function frame() {
+    raf = 0;
+    // replay the hero intro each time the visitor comes back to the top after leaving the hero
+    if (G && scrollY >= G.R + G.D * 0.9) introArmed = true;
+    if (introArmed && scrollY < 4 && !reduce.matches && typeof playIntro === "function") { introArmed = false; playIntro(); }
+    revealStudio(lastEdge);   // keeps checking after the hero has settled
+    const y = scrollY, R = G.R;
+    const r = R ? clamp(y / R) : 1;
+    const p = clamp((y - R) / G.D);
+    root.classList.toggle("rm", reduce.matches);
+    if (reduce.matches) {
+      // settled positions only: the photos fade in, then the hero fades into the bar
+      const sp = y > R + 24 ? 1 : 0, sr = R ? (y > 24 ? 1 : 0) : 1, key = sp * 2 + sr;
+      if (key === rmState) return;
+      const prev = rmState; rmState = key;
+      if (prev === null || (prev >> 1) === sp) { apply(sp, sr, true); return; }
+      stage.classList.add("fading"); menuBtn.style.transition = "opacity .28s";
+      setTimeout(() => { apply(sp, sr, true); stage.classList.remove("fading"); }, 280);
+      return;
+    }
+    rmState = null;
+    const key = p + r * 2;
+    if (key === last) return;
+    last = key; apply(p, r, false);
+  }
+  const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
+
+  // the strip is closed while it lacks .open; links inside stay out of the tab order then (visibility:hidden)
+  const isOpen = () => menu.classList.contains("open");
+  function openMenu() { menu.classList.add("open"); menuBtn.setAttribute("aria-expanded", "true"); menuBtn.setAttribute("aria-label", "Fechar menu Agendar"); }
+  function closeMenu(refocus) {
+    if (!isOpen()) return;
+    menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.removeAttribute("aria-label");
+    if (refocus) menuBtn.focus({ preventScroll: true });
+  }
+  // with a mouse, hovering "Agendar" opens the strip and leaving both closes it after a short grace period;
+  // a click right after a hover-open keeps it open instead of closing it again
+  let hoverT = 0, hoverOpenedAt = 0;
+  const fineHover = matchMedia("(hover:hover) and (pointer:fine)");
+  const hoverIn = () => { if (!fineHover.matches) return; clearTimeout(hoverT); if (!isOpen()) { openMenu(); hoverOpenedAt = performance.now(); } };
+  const hoverOut = () => { if (!fineHover.matches) return; clearTimeout(hoverT); hoverT = setTimeout(() => { if (!menu.contains(document.activeElement)) closeMenu(false); }, 280); };
+  [menuBtn, menu].forEach(el => { el.addEventListener("mouseenter", hoverIn); el.addEventListener("mouseleave", hoverOut); });
+  menuBtn.addEventListener("click", () => {
+    if (isOpen() && performance.now() - hoverOpenedAt < 700) return;
+    isOpen() ? closeMenu(true) : openMenu();
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && isOpen()) closeMenu(true); });
+  document.addEventListener("click", e => { if (isOpen() && !menu.contains(e.target) && !menuBtn.contains(e.target)) closeMenu(true); });
+  menu.addEventListener("click", e => { if (e.target.closest("a")) closeMenu(true); });
+
+  fig.addEventListener("click", e => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce.matches ? "auto" : "smooth" }); });
+
+  let rw = 0;
+  function relayout() { measure(); layoutShop(); rmState = null; frame(); }
+  addEventListener("resize", () => { if (innerWidth === rw && Math.abs(innerHeight - (G?.vh || 0)) < 120) { G.vh = innerHeight; return ask(); } rw = innerWidth; relayout(); });
+  addEventListener("scroll", ask, { passive: true });
+  reduce.addEventListener("change", relayout);
+  // Preview-only switch between version A (photos revealed on scroll) and version B (no photos)
+  let ver = "a";
+  try { ver = localStorage.getItem("cpn-version") || "a"; } catch (e) {}
+  function setVer(v) {
+    ver = v === "b" ? "b" : "a"; root.dataset.v = ver;
+    for (const b of $$("#pv button")) b.setAttribute("aria-pressed", String(b.dataset.v === ver));
+    try { localStorage.setItem("cpn-version", ver); } catch (e) {}
+  }
+  setVer(ver);
+  $("#pv").addEventListener("click", e => {
+    const b = e.target.closest("button[data-v]"); if (!b || b.dataset.v === ver) return;
+    setVer(b.dataset.v); scrollTo({ top: 0, behavior: "instant" }); relayout();
+  });
+
+  // Opening animation: plays once the page is actually on screen, and again from the Replay button.
+  // A real scroll (not the viewer restoring position) during the intro finishes it at once.
+  let introTimer = 0;
+  const endIntro = () => { clearTimeout(introTimer); root.classList.remove("intro"); removeEventListener("scroll", onIntroScroll); };
+  const onIntroScroll = () => { if (scrollY > 40) endIntro(); };
+  function playIntro() {
+    if (reduce.matches) return;
+    endIntro();
+    if (scrollY > 0) scrollTo({ top: 0, behavior: "instant" });
+    void root.offsetWidth;          // restart the CSS animations
+    root.classList.add("intro");
+    introTimer = setTimeout(endIntro, 3400);
+    addEventListener("scroll", onIntroScroll, { passive: true });
+  }
+  function startWhenVisible() {
+    if (document.visibilityState === "visible") requestAnimationFrame(() => requestAnimationFrame(playIntro));
+    else document.addEventListener("visibilitychange", startWhenVisible, { once: true });
+  }
+  if (scrollY < 40) {
+    if (!reduce.matches) root.classList.add("intro");   // start frame until the page is visible
+    startWhenVisible();
+  }
+  $("#replay").addEventListener("click", playIntro);
+  // Pilates and Yoga: reveal when a section comes into view, reset once it has fully left, so it replays every visit
+  {
+    const offers = $$(".offer, .collage");
+    if (reduce.matches || !("IntersectionObserver" in window)) offers.forEach(o => o.classList.remove("pre"));
+    else {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting && e.intersectionRatio >= 0.22) e.target.classList.remove("pre");
+        else if (!e.isIntersecting) e.target.classList.add("pre");
+      }), { threshold: [0, 0.22] });
+      offers.forEach(o => io.observe(o));
+    }
+  }
+
+
+  // The teacher: name and text enter once; each portrait arrives on every visit
+  {
+    const sec = $(".teacher"), cards = $$(".pcard");
+    if (reduce.matches || !("IntersectionObserver" in window)) { sec.classList.remove("pre"); cards.forEach(c => c.classList.remove("ppre")); }
+    else {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting && e.intersectionRatio >= 0.6) { sec.classList.remove("pre"); io.disconnect(); }
+      }), { threshold: [0, 0.6] });
+      io.observe($(".t-name"));
+      const pio = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting && e.intersectionRatio >= 0.3) e.target.classList.remove("ppre");
+        else if (!e.isIntersecting) e.target.classList.add("ppre");
+      }), { threshold: [0, 0.3] });
+      cards.forEach(c => pio.observe(c));
+    }
+  }
+
+  // announcement strip: fill one group wider than the screen, duplicate it, and loop by half its width at an easy reading pace
+  {
+    const tk = $(".ticker"), track = $(".tk-track"), group = $(".tk-group"), unit = group.innerHTML;
+    const build = () => {
+      if (reduce.matches) { group.innerHTML = unit; track.querySelectorAll(".tk-group + .tk-group").forEach(n => n.remove()); tk.classList.add("static"); return; }
+      tk.classList.remove("static");
+      group.innerHTML = unit;
+      while (group.scrollWidth < innerWidth + 200) group.insertAdjacentHTML("beforeend", unit);
+      track.querySelectorAll(".tk-group + .tk-group").forEach(n => n.remove());
+      track.append(group.cloneNode(true));
+      track.style.setProperty("--tkDur", (group.scrollWidth / 95).toFixed(1) + "s");
+    };
+    build();
+    (document.fonts?.ready || Promise.resolve()).then(build);
+    let tw = innerWidth;
+    addEventListener("resize", () => { if (Math.abs(innerWidth - tw) > 40) { tw = innerWidth; build(); } });
+    reduce.addEventListener?.("change", build);
+  }
+
+  // booking orbit: the entrance plays once; a photo opens into a lightbox that grows out of its round thumbnail
+  {
+    const sec = $(".orbit-sec"), box = $(".ob-box"), full = $(".ob-full"), closeBtn = $(".ob-close");
+    if (reduce.matches) sec.classList.remove("opre");
+    else {
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        sec.classList.remove("opre"); io.disconnect();
+        setTimeout(() => sec.classList.add("settled"), 2600);
+      }), { threshold: .3 });
+      io.observe(sec);
+    }
+    let opener = null, busy = false;
+    const fit = (w, h) => {
+      const mw = innerWidth * (innerWidth < 700 ? .94 : .86), mh = innerHeight * (innerWidth < 700 ? .78 : .84);
+      const k = Math.min(mw / w, mh / h);
+      const W = Math.round(w * k), H = Math.round(h * k);
+      return { W, H, L: Math.round((innerWidth - W) / 2), T: Math.round((innerHeight - H) / 2) };
+    };
+    // the transform that puts the full image, cropped to a circle, exactly over the thumbnail
+    const fromThumb = (f) => {
+      const r = opener.getBoundingClientRect(), d = r.width;
+      const sc = d / Math.min(f.W, f.H);
+      const tx = r.left + d / 2 - f.W * sc / 2, ty = r.top + d / 2 - f.H * sc / 2;
+      return { transform: `translate(${tx - f.L}px,${ty - f.T}px) scale(${sc})`, clipPath: `circle(${Math.min(f.W, f.H) / 2}px at 50% 50%)`, borderRadius: "0px" };
+    };
+    const end = (f) => ({ transform: "none", clipPath: `circle(${Math.hypot(f.W, f.H) / 2 + 2}px at 50% 50%)`, borderRadius: "10px" });
+    let F = null;
+    $$(".ob-t").forEach(t => t.addEventListener("click", () => {
+      if (busy) return;
+      opener = t;
+      const w = +t.dataset.w, h = +t.dataset.h;
+      F = fit(w, h);
+      full.src = t.dataset.full; full.alt = t.getAttribute("aria-label").replace(/^Ampliar foto: /, "");
+      Object.assign(full.style, { left: F.L + "px", top: F.T + "px", width: F.W + "px", height: F.H + "px" });
+      box.showModal();
+      closeBtn.focus({ preventScroll: true });
+      if (!reduce.matches) full.animate([fromThumb(F), end(F)], { duration: 560, easing: "cubic-bezier(.22,1,.36,1)" });
+    }));
+    const close = () => {
+      if (!box.open || busy) return;
+      if (reduce.matches || !opener) { box.close(); return; }
+      busy = true;
+      const anim = full.animate([end(F), fromThumb(F)], { duration: 420, easing: "cubic-bezier(.55,0,.25,1)", fill: "forwards" });
+      anim.onfinish = () => { box.close(); anim.cancel(); busy = false; };
+    };
+    box.addEventListener("cancel", e => { e.preventDefault(); close(); });
+    box.addEventListener("close", () => { if (opener) opener.focus({ preventScroll: true }); });
+    box.addEventListener("click", e => { if (e.target === box) close(); });
+    closeBtn.addEventListener("click", close);
+    addEventListener("resize", () => { if (!box.open || !opener) return; F = fit(+opener.dataset.w, +opener.dataset.h);
+      Object.assign(full.style, { left: F.L + "px", top: F.T + "px", width: F.W + "px", height: F.H + "px" }); });
+  }
+
+  // footer circle: rises and grows with the final stretch of scroll, sinks back on the way up
+  {
+    const foot = $(".orb-foot"), orb = $(".orb");
+    const tick = () => {
+      if (reduce.matches) { foot.classList.add("on"); return; }
+      const r = foot.getBoundingClientRect(), vh = innerHeight;
+      const span = Math.min(r.height, vh) * 0.95;
+      const p = clamp((vh - r.top) / span);
+      orb.style.setProperty("--p", smooth(p).toFixed(4));
+      foot.classList.toggle("on", p > 0.9);
+    };
+    let fr = 0;
+    addEventListener("scroll", () => { if (!fr) fr = requestAnimationFrame(() => { fr = 0; tick(); }); }, { passive: true });
+    addEventListener("resize", tick);
+    tick();
+  }
+
+  // Reels: a still row of covers; the official embed for one Reel loads only when it is opened
+  {
+    const row = $(".rl-row"), prev = $(".rl-prev"), next = $(".rl-next");
+    const dlg = $(".rl-modal"), stage = $(".rl-stage"), stageImg = stage.querySelector("img"), msg = $(".rl-msg"), link = $(".rl-reel-link");
+    const step = () => { const c = row.querySelector(".rl-card"); return c ? (c.offsetWidth + parseFloat(getComputedStyle(row).columnGap || 16)) * 2 : 400; };
+    const arrows = () => {
+      prev.disabled = row.scrollLeft < 8;
+      next.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 8;
+    };
+    prev.addEventListener("click", () => row.scrollBy({ left: -step(), behavior: reduce.matches ? "auto" : "smooth" }));
+    next.addEventListener("click", () => row.scrollBy({ left: step(), behavior: reduce.matches ? "auto" : "smooth" }));
+    row.addEventListener("scroll", arrows, { passive: true });
+    addEventListener("resize", arrows); arrows();
+    let opener = null, timer = 0;
+    const close = () => dlg.open && dlg.close();
+    dlg.addEventListener("close", () => {
+      clearTimeout(timer);
+      stage.querySelector("iframe")?.remove();
+      stage.classList.remove("ready");
+      if (opener) opener.focus({ preventScroll: true });
+    });
+    dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
+    $(".rl-close").addEventListener("click", close);
+    $$(".rl-open").forEach(btn => btn.addEventListener("click", () => {
+      opener = btn;
+      const id = btn.dataset.id, url = `https://www.instagram.com/reel/${id}/`;
+      link.href = url;
+      stageImg.src = btn.querySelector("img").src;
+      msg.hidden = true; stage.classList.remove("ready");
+      const fr = document.createElement("iframe");
+      fr.src = `https://www.instagram.com/reel/${id}/embed/`;
+      fr.title = "Reel do Instagram: " + btn.querySelector(".rl-title").textContent;
+      fr.allow = "autoplay; encrypted-media; picture-in-picture; clipboard-write";
+      fr.loading = "eager"; fr.setAttribute("scrolling", "no");
+      // a working Instagram embed reports its size by postMessage; only then is it shown over the cover
+      const onMsg = e => {
+        if (e.source !== fr.contentWindow || !/^https:\/\/www\.instagram\.com$/.test(e.origin)) return;
+        clearTimeout(timer); stage.classList.add("ready"); removeEventListener("message", onMsg);
+      };
+      addEventListener("message", onMsg);
+      fr.addEventListener("load", () => setTimeout(() => { if (!stage.classList.contains("ready")) { clearTimeout(timer); timer = setTimeout(() => { if (!stage.classList.contains("ready")) { msg.hidden = false; fr.remove(); removeEventListener("message", onMsg); } }, 2500); } }, 0));
+      fr.addEventListener("error", () => { msg.hidden = false; fr.remove(); });
+      timer = setTimeout(() => { if (!stage.classList.contains("ready")) { msg.hidden = false; fr.remove(); removeEventListener("message", onMsg); } }, 9000);
+      stage.append(fr);
+      dlg.showModal();
+      $(".rl-close").focus();
+    }));
+  }
+
+  rw = innerWidth; measure(); layoutShop(); frame();
+  (document.fonts?.ready || Promise.resolve()).then(relayout);
+  addEventListener("load", relayout);
+}
+</script>
+</body>
+</html>
